@@ -128,9 +128,9 @@ export default function DashboardHome() {
                     <a href="/dashboard/artists" className="bg-yellow-600 hover:bg-yellow-700 text-white px-4 py-2 rounded-lg transition">
                         Manage Artists
                     </a>
-                    <a href="/dashboard/playlists" className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition">
-                        Manage Playlists
-                    </a>
+                   <Link href="/dashboard/playlists" className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition">
+  Manage Playlists
+</Link>
                 </div>
             </div>
         </div>
