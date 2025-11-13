@@ -1,7 +1,7 @@
-// app/dashboard/page.js
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from 'next/link'; // ✅ أضف هذا السطر
 import { getVideos, getNews } from "../../lib/supabaseStorage";
 import { getSongs } from "@/functions/songs";
 import { getPlaylists } from "../../lib/playlist";
@@ -27,7 +27,6 @@ export default function DashboardHome() {
         setDebug("Loading started...");
 
         try {
-            // جلب البيانات بشكل منفصل للتصحيح
             const artists = await getArtists();
             console.log("🎵 Artists result:", artists);
             setDebug(`Artists: ${artists.length} items`);
@@ -125,12 +124,18 @@ export default function DashboardHome() {
             <div className="bg-black rounded-2xl shadow-md p-6">
                 <h2 className="text-xl font-bold mb-4 text-white">Quick Actions</h2>
                 <div className="flex gap-4">
-                    <a href="/dashboard/artists" className="bg-yellow-600 hover:bg-yellow-700 text-white px-4 py-2 rounded-lg transition">
+                    <Link 
+                        href="/dashboard/artists" 
+                        className="bg-yellow-600 hover:bg-yellow-700 text-white px-4 py-2 rounded-lg transition"
+                    >
                         Manage Artists
-                    </a>
-                   <Link href="/dashboard/playlists" className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition">
-  Manage Playlists
-</Link>
+                    </Link>
+                    <Link 
+                        href="/dashboard/playlists" 
+                        className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition"
+                    >
+                        Manage Playlists
+                    </Link>
                 </div>
             </div>
         </div>
