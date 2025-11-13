@@ -27,6 +27,7 @@ export default function DashboardSidebar() {
             <Item href={`${root}/videos`} label="Videos" />
             <Item href={`${root}/news`} label="News" />
             <Item href={`${root}/playlists`} label="Playlists" />
+            <Item href={`${root}/artists`} label="Artists" />
         </div>
     );
 }

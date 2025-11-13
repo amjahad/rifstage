@@ -1,50 +1,62 @@
+// app/dashboard/page.js
 "use client";
 
 import { useEffect, useState } from "react";
 import { getVideos, getNews } from "../../lib/supabaseStorage";
 import { getSongs } from "@/functions/songs";
-import { getPlaylists } from "../../lib/playlist"; // ✅ استيراد دالة playlists
+import { getPlaylists } from "../../lib/playlist";
+import { getArtists } from "../../lib/artist";
 
 export default function DashboardHome() {
     const [counts, setCounts] = useState({
         songs: 0,
         videos: 0,
         posts: 0,
-        playlists: 0, // ✅ إضافة playlist
+        playlists: 0,
+        artists: 0,
     });
-
     const [loading, setLoading] = useState(true);
+    const [debug, setDebug] = useState("");
 
     useEffect(() => {
         loadCounts();
     }, []);
 
     const loadCounts = async () => {
-        console.log("Loading counts...");
+        console.log("🔄 Loading dashboard counts...");
+        setDebug("Loading started...");
 
         try {
-            const songs = (await getSongs()) || [];
-            console.log("Songs loaded:", songs.length);
+            // جلب البيانات بشكل منفصل للتصحيح
+            const artists = await getArtists();
+            console.log("🎵 Artists result:", artists);
+            setDebug(`Artists: ${artists.length} items`);
 
-            const videos = (await getVideos()) || [];
-            console.log("Videos loaded:", videos.length);
-
-            const posts = (await getNews()) || [];
-            console.log("Posts loaded:", posts.length);
-
-            const playlists = (await getPlaylists()) || [];
-            console.log("Playlists loaded:", playlists.length);
+            const songs = await getSongs().catch(() => []);
+            const videos = await getVideos().catch(() => []);
+            const posts = await getNews().catch(() => []);
+            const playlists = await getPlaylists().catch(() => []);
 
             setCounts({
-                songs: Array.isArray(songs) ? songs.length : 0,
-                videos: Array.isArray(videos) ? videos.length : 0,
-                posts: Array.isArray(posts) ? posts.length : 0,
-                playlists: Array.isArray(playlists) ? playlists.length : 0,
+                songs: songs?.length || 0,
+                videos: videos?.length || 0,
+                posts: posts?.length || 0,
+                playlists: playlists?.length || 0,
+                artists: artists?.length || 0,
             });
+
+            console.log("📊 Final counts:", {
+                songs: songs?.length || 0,
+                videos: videos?.length || 0, 
+                posts: posts?.length || 0,
+                playlists: playlists?.length || 0,
+                artists: artists?.length || 0
+            });
+
         } catch (error) {
-            console.error("Error loading counts:", error);
+            console.error("❌ Error in loadCounts:", error);
+            setDebug(`Error: ${error.message}`);
         } finally {
-            console.log("Finished loading counts");
             setLoading(false);
         }
     };
@@ -52,7 +64,7 @@ export default function DashboardHome() {
     if (loading) {
         return (
             <div className="p-6 text-white text-xl">
-                Loading...
+                Loading dashboard data...
             </div>
         );
     }
@@ -61,25 +73,64 @@ export default function DashboardHome() {
         <div className="p-6 space-y-6">
             <h1 className="text-2xl font-bold mb-4 text-white">Overview</h1>
 
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+            {/* قسم التصحيح */}
+            <div className="bg-yellow-900 rounded-lg p-4">
+                <h3 className="text-white font-bold mb-2">Debug Info</h3>
+                <p className="text-white text-sm">{debug}</p>
+                <div className="flex gap-2 mt-2">
+                    <button 
+                        onClick={loadCounts}
+                        className="bg-green-600 text-white px-3 py-1 rounded text-sm"
+                    >
+                        Reload Data
+                    </button>
+                    <button 
+                        onClick={async () => {
+                            const artists = await getArtists();
+                            console.log("🔍 Manual artists check:", artists);
+                            alert(`Artists: ${artists.length}\nData: ${JSON.stringify(artists)}`);
+                        }}
+                        className="bg-blue-600 text-white px-3 py-1 rounded text-sm"
+                    >
+                        Check Artists
+                    </button>
+                </div>
+            </div>
+
+            {/* الإحصائيات */}
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
                 <div className="bg-black rounded-2xl shadow-md p-6 text-center text-white">
                     <div className="text-gray-500">Songs</div>
                     <div className="text-2xl font-semibold">{counts.songs}</div>
                 </div>
-
                 <div className="bg-black rounded-2xl shadow-md p-6 text-center text-white">
                     <div className="text-gray-500">Videos</div>
                     <div className="text-2xl font-semibold">{counts.videos}</div>
                 </div>
-
                 <div className="bg-black rounded-2xl shadow-md p-6 text-center text-white">
                     <div className="text-gray-500">Posts</div>
                     <div className="text-2xl font-semibold">{counts.posts}</div>
                 </div>
-
                 <div className="bg-black rounded-2xl shadow-md p-6 text-center text-white">
                     <div className="text-gray-500">Playlists</div>
                     <div className="text-2xl font-semibold">{counts.playlists}</div>
+                </div>
+                <div className="bg-black rounded-2xl shadow-md p-6 text-center text-white">
+                    <div className="text-gray-500">Artists</div>
+                    <div className="text-2xl font-semibold">{counts.artists}</div>
+                </div>
+            </div>
+
+            {/* الإجراءات السريعة */}
+            <div className="bg-black rounded-2xl shadow-md p-6">
+                <h2 className="text-xl font-bold mb-4 text-white">Quick Actions</h2>
+                <div className="flex gap-4">
+                    <a href="/dashboard/artists" className="bg-yellow-600 hover:bg-yellow-700 text-white px-4 py-2 rounded-lg transition">
+                        Manage Artists
+                    </a>
+                    <a href="/dashboard/playlists" className="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg transition">
+                        Manage Playlists
+                    </a>
                 </div>
             </div>
         </div>
