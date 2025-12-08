@@ -1,50 +1,100 @@
+import { Mail, Phone, Instagram, Facebook, MessageSquare, Twitter, Youtube, Smartphone, Globe } from "lucide-react";
+
 export default function ContactPage() {
     return (
-        <div className="pt-24  min-h-screen">
-            <div className="max-w-4xl mx-auto px-4 py-12 space-y-8">
+        <div className="pt-24 min-h-screen">
+            <div className="max-w-4xl mx-auto px-4 py-12 space-y-12">
 
                 {/* Header */}
-                <div className="text-center">
-                    <h1 className="text-4xl font-bold text-gray-200 mb-4">Contact Us</h1>
+                <div className="text-center space-y-3">
+                    <h1 className="text-4xl font-bold text-gray-200">Contact Us</h1>
                     <p className="text-gray-400 text-lg">
-                        We&apos;d love to hear from you! Reach out for support, feedback, or inquiries.
+                        Choose any method below to reach us instantly.
                     </p>
                 </div>
 
-                {/* Contact Info Card */}
-                <div className="bg-black rounded-xl border border-gray-800 shadow-md p-6 hover:shadow-xl transition">
-                    <h2 className="text-2xl font-semibold text-gray-200 mb-2">Email</h2>
-                    <p className="text-gray-400">contact@rifstage.com</p>
-                </div>
+                {/* Main Contact Card */}
+                <div className="bg-black/40 backdrop-blur-sm border border-gray-800 rounded-2xl p-8 shadow-xl space-y-8">
 
-                {/* Optional Contact Form Card */}
-                <div className="bg-black rounded-xl border border-gray-800 shadow-md p-6 hover:shadow-xl transition">
-                    <h2 className="text-2xl font-semibold text-gray-200 mb-4">Send us a message</h2>
-                    <form className="space-y-4">
-                        <input
-                            type="text"
-                            placeholder="Your Name"
-                            className="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 text-gray-200 focus:outline-none focus:border-yellow-500 transition"
-                        />
-                        <input
-                            type="email"
-                            placeholder="Your Email"
-                            className="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 text-gray-200 focus:outline-none focus:border-yellow-500 transition"
-                        />
-                        <textarea
-                            placeholder="Your Message"
-                            rows={4}
-                            className="w-full p-3 rounded-lg bg-gray-800 border border-gray-700 text-gray-200 focus:outline-none focus:border-yellow-500 transition"
-                        />
-                        <button
-                            type="submit"
-                            className="bg-yellow-500 text-black px-6 py-3 rounded-full font-medium hover:bg-yellow-600 transition"
+                    {/* Email */}
+                    <a
+                        href="mailto:alboustati@gmail.com"
+                        className="flex items-center gap-4 p-5 rounded-xl bg-gray-900 border border-gray-800 hover:border-yellow-500 transition group"
+                    >
+                        <Mail className="text-yellow-500 group-hover:scale-110 transition" size={32} />
+                        <div>
+                            <h2 className="text-xl font-semibold text-gray-200">Email</h2>
+                            <p className="text-gray-400">alboustati@gmail.com</p>
+                        </div>
+                    </a>
+
+                    {/* Phone / WhatsApp */}
+                    <a
+                        href="https://wa.me/212708372995"
+                        target="_blank"
+                        className="flex items-center gap-4 p-5 rounded-xl bg-gray-900 border border-gray-800 hover:border-green-500 transition group"
+                    >
+                        <Phone className="text-green-500 group-hover:scale-110 transition" size={32} />
+                        <div>
+                            <h2 className="text-xl font-semibold text-gray-200">Phone / WhatsApp</h2>
+                            <p className="text-gray-400">+212 708 372 995</p>
+                        </div>
+                    </a>
+
+                    {/* Social Media Section */}
+                    <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
+
+                        {/* YouTube */}
+                        <a
+                            href="https://www.youtube.com/@Rifstage"
+                            target="_blank"
+                            className="flex flex-col items-center justify-center bg-gray-900 border border-gray-800 p-6 rounded-xl hover:border-red-500 transition group"
                         >
-                            Send Message
-                        </button>
-                    </form>
-                </div>
+                            <Youtube className="text-red-500 group-hover:scale-110 transition" size={30} />
+                            <span className="mt-2 text-gray-300">YouTube</span>
+                        </a>
 
+                        {/* TikTok */}
+                        <a
+                            href="https://www.tiktok.com/@Rifstage"
+                            target="_blank"
+                            className="flex flex-col items-center justify-center bg-gray-900 border border-gray-800 p-6 rounded-xl hover:border-pink-500 transition group"
+                        >
+                            <Globe className="text-pink-500 group-hover:scale-110 transition" size={30} />
+                            <span className="mt-2 text-gray-300">TikTok</span>
+                        </a>
+
+                        {/* Instagram */}
+                        <a
+                            href="https://instagram.com/yourpage"
+                            target="_blank"
+                            className="flex flex-col items-center justify-center bg-gray-900 border border-gray-800 p-6 rounded-xl hover:border-pink-400 transition group"
+                        >
+                            <Instagram className="text-pink-400 group-hover:scale-110 transition" size={30} />
+                            <span className="mt-2 text-gray-300">Instagram</span>
+                        </a>
+
+                        {/* Facebook */}
+                        <a
+                            href="https://facebook.com/yourpage"
+                            target="_blank"
+                            className="flex flex-col items-center justify-center bg-gray-900 border border-gray-800 p-6 rounded-xl hover:border-blue-500 transition group"
+                        >
+                            <Facebook className="text-blue-500 group-hover:scale-110 transition" size={30} />
+                            <span className="mt-2 text-gray-300">Facebook</span>
+                        </a>
+
+                        {/* Twitter / X */}
+                        <a
+                            href="https://x.com/yourpage"
+                            target="_blank"
+                            className="flex flex-col items-center justify-center bg-gray-900 border border-gray-800 p-6 rounded-xl hover:border-gray-500 transition group"
+                        >
+                            <Twitter className="text-gray-300 group-hover:scale-110 transition" size={30} />
+                            <span className="mt-2 text-gray-300">X (Twitter)</span>
+                        </a>
+                    </div>
+                </div>
             </div>
         </div>
     );
